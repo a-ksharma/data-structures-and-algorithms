@@ -1,0 +1,20 @@
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+        unordered_map<int, int> hash;
+        int maxFreq=0;
+        int ans=0;
+        
+        for(int it:nums){
+            hash[it]++;
+        }
+        for(auto [key,value]: hash){
+            if(value>maxFreq){
+                maxFreq=value;
+                ans=key;
+            }
+        }
+        if(maxFreq>(nums.size()/2)) return ans;
+        return -1;
+    }
+};
